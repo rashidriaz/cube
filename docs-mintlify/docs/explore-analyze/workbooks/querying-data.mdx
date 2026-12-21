@@ -368,8 +368,9 @@ return these columns too.
 
 ## Working with the results table {#results-table}
 
-- **Column menu:** open it with **⋮** on a column header or a right-click. Next
-  to sorting, filtering, pivoting and the options above, **Remove column**
+- **Column menu:** open it with a click on a column header, **⋮** on the header
+  or a right-click. Next to sorting, filtering, pivoting, [**Format**](#formatting-values)
+  and the options above, **Remove column**
   removes the column's member from the query, or, on a comparison column, only
   that column (see [Period-over-period
   comparison](#period-over-period-comparison)), and **Calculations** adds a
@@ -377,8 +378,8 @@ return these columns too.
 - **Reorder columns:** drag a column header. Dimensions stay before measures.
 - **Resize a column:** drag the edge of its header. The width is saved with the
   report.
-- **Rows per page:** pick 100, 200, 500 or 1,000 in the pager under the table.
-  The row count sits on its left.
+- **Rows per page:** pick 100, 200, 500 or 1,000 in the pager, in the row
+  above the table. The row count sits at the row's left end.
 - **Cell menu:** click a selected cell, or right-click any cell, for **Copy
   value**, the [links][ref-dimension-links] the data model defines, and
   [**Drill down** and **Break out by**][ref-drilling-down]. See
@@ -394,7 +395,8 @@ to see it all.
 ## Formatting values
 
 To change how a date or number column shows its values, click the column's
-header to select it, then click **Format** above the results.
+header to open its menu, then click **Format**. The format popover opens under
+the header, and each pick applies at once.
 
 - **Number format:** on **Preset**, pick **Number**, **Currency** or
   **Percent**, and set **Thousands separator**, **Abbreviate** (such as `1.2K`),
@@ -409,7 +411,7 @@ The format is saved with the report and applies to the member in its chart and
 on dashboards too. To go back to the data model's format, click **Reset**
 (**Reset to default** on a date) at the bottom of the **Preset** tab.
 
-{/* TODO: screenshot — Number format popover from the Format button, with the Preset tab, Type list and switches */}
+{/* TODO: screenshot — Number format popover from Format in a column's menu, with the Preset tab, Type list and switches */}
 
 ## Result freshness and provenance
 

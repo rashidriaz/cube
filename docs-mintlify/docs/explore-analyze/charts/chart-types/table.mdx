@@ -44,7 +44,7 @@ table, the configuration panel has three tabs:
   allowFullScreen
 />
 
-Values show in the number format set with **Format** in the **Results** table; see
+Values show in the number format set with **Format** in a column's menu in the **Results** table; see
 [Number formatting](/docs/explore-analyze/charts/configuration/number-formatting).
 
 ## Showing and hiding columns
@@ -247,8 +247,8 @@ details and limitations.
 ## Pagination
 
 To page through a long table instead of scrolling it, turn on the **Pagination** toggle
-in the **Style** tab. It's off by default. With it on, the table shows 50 rows per page and
-a footer with the row count, a page size picker (**20**, **50** or **100** rows per page)
+in the **Style** tab. It's off by default. With it on, the table shows 50 rows per page under
+a bar with the row count, a page size picker (**20**, **50** or **100** rows per page)
 and a page picker, such as **Page 3 of 49**. A page size you pick isn't saved, so the table
 goes back to 50 rows per page when it reloads. Touch screens show no page size picker.
 
@@ -267,11 +267,11 @@ rows fetched so far, and the page picker shows no total, such as **Page 20**. So
 stop at the row limit; see [Limitations](#limitations).
 
 A table with [grouped rows](#row-grouping), or with a dimension in **Columns** of its
-[pivot](#pivots), has a simpler pager instead: a **Page Size** picker, the rows on the
+[pivot](#pivots), has a simpler pager under its rows instead: a **Page Size** picker, the rows on the
 page, such as **1 to 50 of 2,522**, and the page number. With grouped rows, the count
 includes the group headers. The [Vertical records](#pivot-presets) layout puts the
 dimensions in **Columns**, so it has the simpler pager too. A table with **Measures** in
-**Rows** and no dimension in **Columns** keeps the full footer.
+**Rows** and no dimension in **Columns** keeps the full bar.
 
 {/* TODO: screenshot — simpler pager of a table with grouped rows: Page Size picker, 1 to 50 of 2,522 and the page number */}
 
