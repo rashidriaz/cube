@@ -574,6 +574,14 @@ const OFFSET_PARAMS = ['offset', 'limit'];
       'lets its staging environment answer queries at any time at'],
     ['/api/v1/deployments/{deploymentId}/folders', 'get', /A\s+folder\s+is\s+visible\s+when\s+the\s+user\s+owns\s+it,\s+has\s+been\s+granted\s+access\s+to\s+it\s+directly,\s+or\s+has\s+access\s+to\s+something\s+inside\s+it\s+\(a\s+sub-folder,\s+workbook,\s+or\s+dashboard\),\s+in\s+which\s+case\s+the\s+ancestor\s+folders\s+are\s+surfaced\s+as\s+navigation\./,
       "A folder is visible when the user has been granted access to it or to a folder above it, created it or a folder above or inside it, or has been granted access to something inside it (a sub-folder, workbook, exploration, or dashboard), in which case the ancestor folders are surfaced as navigation. A workbook, exploration, or dashboard the user owns but hasn't been granted access to doesn't surface the folders above it. Admins see every folder outside the Trash."],
+    // Name the refused filters by their parameters, and link the setting.
+    ['/api/v1/deployments/{deploymentId}/chat-history/threads', 'get', /With\s+redaction\s+enabled,\s+user\s+ID,\s+email,\s+external\s+user\s+ID\s+and\s+search\s+filters\s+return\s+400\./,
+      'With [redaction](/admin/monitoring/monitoring-integrations#redact-personal-information) on, the `userId`, `userEmail`, `externalUserId` and `search` filters return `400`.'],
+    ...['/chat-history/threads', '/chat-history/threads/{chatId}'].map((suffix) => [
+      `/api/v1/deployments/{deploymentId}${suffix}`, 'get',
+      /With\s+deployment\s+redaction\s+enabled,\s+personal\s+information\s+is\s+masked\s+on\s+a\s+best-effort\s+basis\.\s+User\s+details,\s+titles,\s+files,\s+steps\s+and\s+query\s+rows\s+are\s+withheld\./,
+      'With [redaction](/admin/monitoring/monitoring-integrations#redact-personal-information) on, personal information is masked on a best-effort basis, and user details, thread titles, files, steps, and query columns and rows are withheld. Redaction adds up to 45 seconds to a request. See [Read chats with redaction on](/admin/monitoring/chats-history#read-chats-with-redaction-on).',
+    ]),
     // Upstream addresses the console's own pickers.
     ['/api/v1/user-groups/', 'get', /\s+—\s+pickers\s+must\s+use\s+it[\s\S]*$/,
       ': it searches every group, not only the current page.'],

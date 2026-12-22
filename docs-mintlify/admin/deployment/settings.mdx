@@ -112,6 +112,10 @@ On every deployment type:
   [Snowflake semantic views][ref-snowflake-semantic-views] push.
 - **Enable Cloud Auth Integration** (`enableCloudAuth`): pass the Cube user's identity to the
   [security context][ref-cloud-auth].
+- **Redact personal information in exported chats** (`redactChatHistory`) and
+  **Redaction model** (`chatHistoryRedactionModel`): shown once chat history
+  export, which is in preview, is activated for your account. See [redact
+  personal information][ref-chat-redaction].
 - **Deployment Tier** (`deploymentTier`): **Standard** or **Performance M**. See [deployment
   tiers][ref-pricing-tiers].
 
@@ -286,3 +290,4 @@ the variable and use the flag.
 [ref-warmup-page]: /admin/deployment/warm-up
 [ref-switch-type]: /admin/deployment/deployment-types#switching-between-deployment-types
 [ref-api-keys]: /admin/account-billing/api-keys
+[ref-chat-redaction]: /admin/monitoring/monitoring-integrations#redact-personal-information
