@@ -787,17 +787,13 @@ that set it, if any:
   pick another one in the filter or in the preset's **Set to** row.
 - **A measure of another view that a preset ranks by.** A preset ranks the
   filter by a measure of [another view](#rank-by-a-measure-of-another-view),
-  such as **Orders · Count**. The filter offers such a measure only while its
-  own value ranks by it, or while it offers no measure at all, as on an
-  operator other than `top` or `bottom`. Settings that would make the filter
-  rank by another measure can't be saved, and the message ends "… a measure of
-  another view that this filter no longer ranks by. Rank this filter's default
-  by it, or change that preset." Rank the filter's own value by that measure,
-  or change the preset. In the dashboard builder, a change on the canvas that
-  would do the same is refused with that message, and the filter stays as it
-  was: picking another measure in **Ranked by**, or picking `top` or `bottom`
-  when the filter would start ranking by another measure. Picking any other
-  operator is never refused, since the filter then offers no measure.
+  such as **Orders · Count**, that the filter doesn't offer. The filter offers a
+  measure of another view only while its own value ranks by it, or while it is
+  on an operator other than `top` or `bottom`. Rank the filter's own value by
+  that measure, or change the preset. In the dashboard builder, a change on the
+  canvas that would stop the filter offering the measure is refused, and the
+  filter stays as it was: picking another measure in **Ranked by**, or
+  switching to `top` or `bottom` with another measure.
 
 ### A filter lost its default from the data {#retired-default}
 
