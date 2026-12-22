@@ -43,9 +43,9 @@ The operators depend on the member's data type:
 
 | Data type | Operators |
 | --- | --- |
-| String | is, is not, contains, not contains, starts with, not starts with, ends with, not ends with, top, bottom, is null, is not null, is empty, is not empty |
-| Number | is, is not, greater than, greater than or equal, less than, less than or equal, between, top, bottom, is null, is not null |
-| Time | is, is not, after, after or on, before, before or on, between, is null, is not null |
+| String | is, is not, contains, not contains, starts with, not starts with, ends with, not ends with, top, bottom, first, last, is null, is not null, is empty, is not empty |
+| Number | is, is not, greater than, greater than or equal, less than, less than or equal, between, top, bottom, first, last, is null, is not null |
+| Time | is, is not, after, after or on, before, before or on, between, top, bottom, first, last, is null, is not null |
 | Boolean | is, is not, is null, is not null |
 
 {/* TODO: video — filter operators with whole weeks, months, quarters and years (GTM-399) */}
@@ -65,8 +65,9 @@ quarter or year; see [Filtering on a week, month, quarter or
 year](#filtering-on-a-week-month-quarter-or-year).
 
 On a number member, the chip shows the comparisons as **=**, **≠**, **>**,
-**≥**, **&lt;** and **≤**. **top** and **bottom** are offered on dimensions only;
-see [Keeping the top or bottom N](#top-n-and-bottom-n).
+**≥**, **&lt;** and **≤**. **top**, **bottom**, **first** and **last** are
+offered on dimensions only; see [Keeping the top or bottom
+N](#top-n-and-bottom-n) and [Keeping the first or last N](#first-n-and-last-n).
 
 <Frame>
   <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/85dcd953-529b-4c0e-88ab-98bb4c6ac630/-/format/auto/-/quality/smart/workbook-filter-operator-menu-light.png" alt="Operator menu of a Status filter chip in a workbook, with is checked and the string operators down to top and bottom" />
@@ -163,8 +164,8 @@ their **not** forms opens with **is** or **is not** on the same period.
 
 **top** and **bottom** keep the N members of a dimension with the highest or
 lowest value of a measure, such as the 10 cities with the most orders. They're
-offered on string and number dimensions, in their own section of the operator
-menu.
+offered on string, number and time dimensions, in their own section of the
+operator menu.
 
 <iframe
   width="100%"
@@ -179,13 +180,17 @@ menu.
 Set these in the filter's popover, then click **Apply**:
 
 <Frame>
-  <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/dedad7be-2c01-4b27-9fc7-e759f9fb071c/-/format/auto/-/quality/smart/workbook-top-n-filter-light.png" alt="Top N popover of a Status filter with Number of values set to 3, Ranked by set to Count and Ranked within set to Whole report" />
-  <img className="hidden dark:block" src="https://lgo0ecceic.ucarecd.net/ef685c25-f2cd-4a62-a7a2-a24c56c9cfc0/-/format/auto/-/quality/smart/workbook-top-n-filter-dark.png" alt="Top N popover of a Status filter with Number of values set to 3, Ranked by set to Count and Ranked within set to Whole report" />
+  <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/91d7c1ed-78d1-4768-8185-0ebda5555d09/-/format/auto/-/quality/smart/workbook-top-n-filter-light.png" alt="Status chip on top reading 3 by Count, its popover open with Values 3, Ranked by Count and Apply" />
+  <img className="hidden dark:block" src="https://lgo0ecceic.ucarecd.net/053635a2-cbac-4abc-b711-61c60f42819d/-/format/auto/-/quality/smart/workbook-top-n-filter-dark.png" alt="Status chip on top reading 3 by Count, its popover open with Values 3, Ranked by Count and Apply" />
 </Frame>
 
-- **Number of values** — N, a whole number of at least 1. It starts at 10.
+- **Values** — N, a whole number of at least 1. It starts at 10.
 - **Ranked by** — the measure to rank by. It's filled in when the view has one
   measure.
+- On a time dimension, the period: **Dates**, **Weeks**, **Months**,
+  **Quarters** or **Years**. With **Quarters**, the filter keeps whole quarters,
+  and the chip reads, for example, **2 quarters by Count**. **Dates**, the
+  first, ranks the dimension's own values.
 - **Ranked within** — leave it on **Whole report** to rank across the whole
   report, or pick other dimensions of the report, time dimensions at their
   granularity included, to keep N members in each group, such as the top 3
@@ -208,6 +213,34 @@ author can seed a ranking with [`default_ui_filters`][ref-default-ui-filters].
 
 A report can rank several dimensions with several filters, with one exception
 next to a Top N field; see [Limitations](#limitations).
+
+## Keeping the first or last N {#first-n-and-last-n}
+
+**first** and **last** keep the first or last N members of a dimension in its
+own order, with no measure: the 3 statuses that come first alphabetically, the
+3 largest numbers or the last 2 months with rows. They're offered on string,
+number and time dimensions, in the same section of the operator menu as **top**
+and **bottom**.
+
+Set these in the filter's popover, then click **Apply**:
+
+{/* TODO: screenshot — the Status chip on first, reading 3 values in alphabetical order, with its popover open: Values 3 and the Order switch on Alphabetical with Database beside it */}
+
+- **Values** — N, a whole number of at least 1. It starts at 10.
+- **Order** — on a string dimension only. **Alphabetical**, the default, sorts
+  the members alphabetically. **Database** is the order the value picker lists
+  them in: ascending, as your data source sorts them. It reads only the first
+  100 values, so **last** may not keep the last members. A number dimension
+  ranks in numeric order, a time dimension in chronological order.
+- On a time dimension, the period: **Dates**, **Weeks**, **Months**,
+  **Quarters** or **Years**. With **Months**, **last** 2 keeps the last two
+  months with rows.
+
+The chip reads the count and the order, such as **3 values in alphabetical
+order** or **2 months in chronological order**. **first** and **last** rank
+across the whole report, so they have no **Ranked within**. Like **top** and
+**bottom**, they aren't offered on calculated fields, bins and value groups, or
+inside a filter group.
 
 ## Combining filters
 
