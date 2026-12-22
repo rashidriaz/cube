@@ -14888,7 +14888,8 @@ components:
           description: >-
             For top_n / bottom_n: a measure of a connected view to rank by, as "View.measure", e.g.
             "orders.count". Applied when it is the control's own ranking measure, or when the
-            control offers no measure; otherwise the control ranks by its own measure.
+            control's operator is not top_n or bottom_n; otherwise the control ranks by its own
+            measure.
           oneOf:
             - pattern: ^[A-Za-z_]\w*\.[A-Za-z_]\w*$
               type: string
@@ -14967,7 +14968,8 @@ components:
           description: >-
             For top_n / bottom_n: a measure of a connected view to rank by, as "View.measure", e.g.
             "orders.count". Applied when it is the control's own ranking measure, or when the
-            control offers no measure; otherwise the control ranks by its own measure.
+            control's operator is not top_n or bottom_n; otherwise the control ranks by its own
+            measure.
           oneOf:
             - pattern: ^[A-Za-z_]\w*\.[A-Za-z_]\w*$
               type: string
@@ -14981,10 +14983,10 @@ components:
           description: >-
             Filter value. Omit for is_null / is_not_null / is_empty / is_not_empty; provide a
             2-element [start, end] array for between; a whole number of members of at least 1 for
-            top_n / bottom_n, which set a Top N control and rank by rankMeasure, or by the measure
-            the control is configured with, and for first_n / last_n, which keep the first or last
-            members in their order. An empty array or empty string with no operator renders the
-            filter cleared; with an operator, the filter keeps that operator.
+            top_n / bottom_n, which set a Top N control and rank by rankMeasure or rankViewMeasure,
+            or by the measure the control is configured with, and for first_n / last_n, which keep
+            the first or last members in their order. An empty array or empty string with no
+            operator renders the filter cleared; with an operator, the filter keeps that operator.
           oneOf:
             - oneOf:
                 - type: string
