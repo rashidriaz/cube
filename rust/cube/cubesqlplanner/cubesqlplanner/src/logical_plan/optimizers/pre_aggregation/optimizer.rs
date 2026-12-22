@@ -122,12 +122,34 @@ impl PreAggregationOptimizer {
         let mut compiler = PreAggregationsCompiler::try_new(self.query_tools.clone(), &cube_names)?;
 
         let compiled_pre_aggregations = if let Some(id) = pre_aggregation_id {
+            // The query a rollup is built for: its window values are never read.
             compiler.compile_requested_pre_aggregation(id, disable_external_pre_aggregations)?
         } else {
-            compiler.compile_all_pre_aggregations(disable_external_pre_aggregations)?
+            compiler.compile_all_pre_aggregations(
+                disable_external_pre_aggregations || Self::has_quarter_window_from_start(&plan),
+            )?
         };
 
         self.try_rewrite_root(&plan, &compiled_pre_aggregations)
+    }
+
+    /// CubeStore reads the bounds of an `offset: start` window as `(lower, upper]`,
+    /// which shifts its values by one bucket (#8580). Windows in other units are
+    /// affected too, but still read external rollups.
+    fn has_quarter_window_from_start(plan: &RootQuery) -> bool {
+        plan.subqueries().iter().any(|subquery| {
+            let SubqueryBody::MultiStageRollingWindow(rolling) = &subquery.body else {
+                return false;
+            };
+            let MultiStageRollingWindowType::Regular(window) = &rolling.rolling_window else {
+                return false;
+            };
+            window.offset == "start"
+                && [&window.trailing, &window.leading]
+                    .into_iter()
+                    .flatten()
+                    .any(|interval| interval.contains("quarter"))
+        })
     }
 
     fn try_rewrite_root(
