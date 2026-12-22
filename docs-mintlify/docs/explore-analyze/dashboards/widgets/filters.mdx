@@ -818,14 +818,17 @@ viewers see the change.
 ### A parent control's preset doesn't apply to the filter
 
 A preset applies nothing to the filter when it sets a value unchecked in
-**Allowed values**, or ranks the filter by a measure unchecked in **Viewers can
-rank by**, such as after an edit through the API. Picking that preset then
-leaves the filter as it is. You can see that preset in the filter's settings,
-and in the preset's row in the parent control's settings, as [Presets a control
-can't
+**Allowed values**, ranks the filter by a measure unchecked in **Viewers can
+rank by**, or ranks it by a measure of [another
+view](#rank-by-a-measure-of-another-view) that the filter doesn't offer, such
+as after an edit through the API. Picking that preset then leaves the filter as
+it is. You can see that preset in the filter's settings, and in the preset's
+row in the parent control's settings, as [Presets a control can't
 apply](/docs/explore-analyze/dashboards/widgets/parent-controls#presets-a-control-cant-apply)
 describes. To fix it, check the value or the measure and save the filter, or
-change the preset's **Set to** row.
+change the preset's **Set to** row. For a measure of another view, rank the
+filter's own value by it instead, as [Save is unavailable](#save-is-unavailable)
+describes.
 
 ### A Top N filter ranks by a removed measure
 

@@ -94,7 +94,8 @@ rows:
 f_orders.created_at={"type":"last_n","value":3,"grain":"month"}
 ```
 
-This one keeps the 3 cities with the highest **Count** of the `orders` view:
+On a **City** filter that isn't set to `top` or `bottom`, this one keeps the 3
+cities with the highest **Count** of the `orders` view:
 
 ```text
 f_users.city={"type":"top_n","value":3,"rankViewMeasure":"orders.count"}
