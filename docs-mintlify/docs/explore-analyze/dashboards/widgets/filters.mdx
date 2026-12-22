@@ -455,14 +455,10 @@ default** (↩) takes the filter back to them.
 
 <Note>
 A filter saved with **First value**, **Last value**, **Max by** or **Min by**
-as its **Default value** opens as `first`, `last`, `top` or `bottom` · 1. It
-keeps the period, the **Database** order and the measure it had. This holds
-when its operator was `is` or `between`. With any other operator, such as `is
-not`, the filter keeps its operator and opens with no value. In the dashboard
-builder, a warning icon on the filter, and the filter's settings, then say why,
-naming the ranking and the operator as the operator menu words them: "A default
-of “top 1 by Count” can't be used with “is not”, so this filter has no
-default."
+as its **Default value** opens as `first`, `last`, `top` or `bottom` · 1, with
+the period, the **Database** order and the measure it had. A filter on an
+operator other than `is` or `between` opens with no value instead: see [A
+filter lost its default from the data](#retired-default).
 </Note>
 
 ## Require a value {#required-filters}
@@ -800,6 +796,22 @@ that set it, if any:
   was: picking another measure in **Ranked by**, or picking `top` or `bottom`
   when the filter would start ranking by another measure. Picking any other
   operator is never refused, since the filter then offers no measure.
+
+### A filter lost its default from the data {#retired-default}
+
+A filter saved with **First value**, **Last value**, **Max by** or **Min by**
+as its **Default value**, on an operator other than `is` or `between`, such as
+`is not`, keeps its operator and opens with no value. In the dashboard
+builder, a warning icon on the filter, and the filter's settings, say why:
+"A default of “top 1 by Count” can't be used with “is not”, so this filter has
+no default."
+
+To clear the warning, pick a value on the filter in the dashboard builder, or
+open the filter's settings and click **Save**. To keep the latest values in
+the data instead, set the filter to `first`, `last`, `top` or `bottom`, as
+[Default to the latest values in the
+data](#defaults-resolved-from-the-data) describes. Publish the dashboard so
+viewers see the change.
 
 ### A parent control's preset doesn't apply to the filter
 
