@@ -187,7 +187,8 @@ Set these in the filter's popover, then click **Apply**:
 - On a time dimension, the period: **Dates**, **Weeks**, **Months**,
   **Quarters** or **Years**. With **Quarters**, the filter keeps whole quarters,
   and the chip reads, for example, **2 quarters by Count**. **Dates**, the
-  first, ranks the dimension's own values.
+  first, ranks the dimension's own values: on a dimension with times of day,
+  each timestamp, not each day.
 - **Ranked within** — leave it on **Whole report** to rank across the whole
   report, or pick other dimensions of the report, time dimensions at their
   granularity included, to keep N members in each group, such as the top 3
@@ -231,7 +232,8 @@ Set these in the filter's popover, then click **Apply**:
   ranks in numeric order, a time dimension in chronological order.
 - On a time dimension, the period: **Dates**, **Weeks**, **Months**,
   **Quarters** or **Years**. With **Months**, **last** 2 keeps the last two
-  months with rows.
+  months with rows. **Dates**, the first, ranks the dimension's own values: on
+  a dimension with times of day, each timestamp, not each day.
 
 The chip reads the count and the order, such as **3 values in alphabetical
 order** or **2 months in chronological order**. **first** and **last** rank

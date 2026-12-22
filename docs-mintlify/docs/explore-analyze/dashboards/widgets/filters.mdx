@@ -250,7 +250,8 @@ to pick, **Ranked by**, which lists your measure first, then those you checked.
 On a time dimension, the value also has a period: **Dates**, **Weeks**,
 **Months**, **Quarters** or **Years**. With **Quarters**, `top` 2 by **Count**
 keeps the two quarters with the highest count, and the filter reads **2
-quarters by Count**. **Dates**, the first, ranks the dimension's own values.
+quarters by Count**. **Dates**, the first, ranks the dimension's own values: on
+a dimension with times of day, each timestamp, not each day.
 
 A chart with a [Top N field][ref-top-n-field] may leave the filter out. See [A
 chart leaves out a Top N filter](#chart-leaves-out-top-n-filter).
@@ -306,10 +307,11 @@ The order depends on the dimension's type:
   only the first values (see [Limitations](#limitations)). On a `switch`
   dimension, that is the order the data model declares.
 - **Number:** numeric, so `last` keeps the largest numbers.
-- **Time:** chronological, so `last` keeps the latest dates. Choose a period
+- **Time:** chronological, so `last` keeps the latest values. Choose a period
   under **Values**: **Dates**, **Weeks**, **Months**, **Quarters** or
   **Years**. With **Months**, `last` 1 keeps the last month with rows.
-  **Dates**, the first, ranks the dimension's own values.
+  **Dates**, the first, ranks the dimension's own values, so on a dimension
+  with times of day, `last` 1 keeps the latest timestamp, not the latest day.
 
 <Frame>
   <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/e02a5617-958d-4d29-b5cd-77333c4d76cd/-/format/auto/-/quality/smart/filter-last-n-month-light.png" alt="Order date filter on last reading 1 month in chronological order, its value open with Values 1, Months picked in the Dates, Weeks, Months, Quarters and Years switch, and Clear and Apply at the bottom right" />
