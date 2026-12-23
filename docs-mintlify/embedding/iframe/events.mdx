@@ -232,6 +232,10 @@ dashboard as PNG or PDF. It reports what was downloaded, never the data itself.
 A PNG or PDF download reports when the viewer starts it, before the file is
 ready. A CSV download reports when the viewer confirms the CSV dialog.
 
+A download from a [drill-down](/docs/explore-analyze/charts/drilling-down#working-with-the-result)
+of a dashboard widget emits it too. Its `target` is `"widget"`, and its `widgetId` is the
+widget the viewer drilled into.
+
 On a published dashboard, viewers can download only when the iframe URL has
 `allowExport=true` (see [Allow chart and dashboard
 export](/embedding/iframe/dashboards#allow-csv-export)). The event reports that
@@ -244,7 +248,7 @@ iframe](/embedding/iframe/dashboards#sandboxed-iframe-downloads) without
 | `format` | `"csv" \| "png" \| "pdf"` | The file format. A print version reports `"pdf"`. |
 | `target` | `"widget" \| "dashboard"` | Whether the viewer downloaded one widget or the whole dashboard. |
 | `widgetId` | `string` _(optional)_ | The widget's ID on the dashboard, such as `report_37`, when `target` is `"widget"`. |
-| `title` | `string` _(optional)_ | The title of the widget or dashboard. |
+| `title` | `string` _(optional)_ | The title of the widget or dashboard, or of the drill-down dialog for a download from a drill-down. |
 | `rowCount` | `number` _(optional)_ | The number of rows in the result, for a CSV download. |
 
 ```json
