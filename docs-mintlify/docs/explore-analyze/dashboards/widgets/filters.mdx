@@ -215,7 +215,9 @@ viewers pick another month:
 </Steps>
 
 Viewers can then pick a month on `is`. **Reset to default** (↩) takes the
-filter back to the latest month with data.
+filter back to the latest month with data, which is after today when the data
+holds future-dated rows (see [Keep the first or last N
+values](#first-n-and-last-n)).
 
 ## Keep the top or bottom N values {#top-n-and-bottom-n}
 
@@ -295,8 +297,8 @@ values in alphabetical order**, `last` · **3 values in numeric order** or
 `last` · **1 month in chronological order**.
 
 <Frame>
-  <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/2b315ee6-b053-48db-ab8c-c9cd8f9cfdb0/-/format/auto/-/quality/smart/filter-first-n-order-light.png" alt="Status filter on first reading 2 values in alphabetical order, its value open with Values 2, the Order switch on Alphabetical beside Database, and Clear and Apply at the bottom right" />
-  <img className="hidden dark:block" src="https://lgo0ecceic.ucarecd.net/567eed81-8f23-42a3-bab9-0adfd88b0a9f/-/format/auto/-/quality/smart/filter-first-n-order-dark.png" alt="Status filter on first reading 2 values in alphabetical order, its value open with Values 2, the Order switch on Alphabetical beside Database, and Clear and Apply at the bottom right" />
+  <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/5afa0c62-fce3-48c2-be24-a47fe4099d35/-/format/auto/-/quality/smart/filter-first-n-order-light.png" alt="Status filter on first reading 2 values in alphabetical order, its value open with Values 2, the Order switch on Alphabetical beside Database, and Clear and Apply at the bottom right" />
+  <img className="hidden dark:block" src="https://lgo0ecceic.ucarecd.net/08a48a7c-d46d-455a-95a9-0cabcf9683e0/-/format/auto/-/quality/smart/filter-first-n-order-dark.png" alt="Status filter on first reading 2 values in alphabetical order, its value open with Values 2, the Order switch on Alphabetical beside Database, and Clear and Apply at the bottom right" />
 </Frame>
 
 The order depends on the dimension's type:
@@ -313,9 +315,17 @@ The order depends on the dimension's type:
   **Dates**, the first, ranks the dimension's own values, so on a dimension
   with times of day, `last` 1 keeps the latest timestamp, not the latest day.
 
+<Info>
+On a time dimension, `first` and `last` count the periods that have rows,
+future-dated rows included. When your data holds rows dated after today,
+`last` 1 by **Months** keeps the latest of those months, not the current month.
+A note under the period switch says so. To keep periods up to today, use a
+[relative date range](#time-values) on `between` instead.
+</Info>
+
 <Frame>
-  <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/e02a5617-958d-4d29-b5cd-77333c4d76cd/-/format/auto/-/quality/smart/filter-last-n-month-light.png" alt="Order date filter on last reading 1 month in chronological order, its value open with Values 1, Months picked in the Dates, Weeks, Months, Quarters and Years switch, and Clear and Apply at the bottom right" />
-  <img className="hidden dark:block" src="https://lgo0ecceic.ucarecd.net/a074af5d-8763-4c6b-8df5-953ebb44953e/-/format/auto/-/quality/smart/filter-last-n-month-dark.png" alt="Order date filter on last reading 1 month in chronological order, its value open with Values 1, Months picked in the Dates, Weeks, Months, Quarters and Years switch, and Clear and Apply at the bottom right" />
+  <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/dc274f81-84de-4238-84ca-bc37331bf113/-/format/auto/-/quality/smart/filter-last-n-month-light.png" alt="Order date filter on last reading 1 month in chronological order, its value open with Values 1, Months picked in the Dates, Weeks, Months, Quarters and Years switch, the note that periods with data count, future dates included, and Clear and Apply at the bottom right" />
+  <img className="hidden dark:block" src="https://lgo0ecceic.ucarecd.net/2c04faa7-6389-4db3-996f-49813b65b7d4/-/format/auto/-/quality/smart/filter-last-n-month-dark.png" alt="Order date filter on last reading 1 month in chronological order, its value open with Values 1, Months picked in the Dates, Weeks, Months, Quarters and Years switch, the note that periods with data count, future dates included, and Clear and Apply at the bottom right" />
 </Frame>
 
 A [parent control](/docs/explore-analyze/dashboards/widgets/parent-controls)'s

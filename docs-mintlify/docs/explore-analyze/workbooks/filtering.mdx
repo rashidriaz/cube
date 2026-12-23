@@ -222,7 +222,10 @@ and **bottom**.
 
 Set these in the filter's popover, then click **Apply**:
 
-{/* TODO: screenshot — the Status chip on first, reading 3 values in alphabetical order, with its popover open: Values 3 and the Order switch on Alphabetical with Database beside it */}
+<Frame>
+  <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/7abbcda9-f44b-4237-9410-1f619cf7df5d/-/format/auto/-/quality/smart/workbook-first-n-filter-light.png" alt="Status chip on first reading 3 values in alphabetical order, its popover open with Values 3, the Order switch on Alphabetical beside Database, and Apply" />
+  <img className="hidden dark:block" src="https://lgo0ecceic.ucarecd.net/a082cc15-d073-48fd-a83f-99af93ed4df8/-/format/auto/-/quality/smart/workbook-first-n-filter-dark.png" alt="Status chip on first reading 3 values in alphabetical order, its popover open with Values 3, the Order switch on Alphabetical beside Database, and Apply" />
+</Frame>
 
 - **Values** — N, a whole number of at least 1. It starts at 10.
 - **Order** — on a string dimension only. **Alphabetical**, the default, sorts
@@ -234,6 +237,15 @@ Set these in the filter's popover, then click **Apply**:
   **Quarters** or **Years**. With **Months**, **last** 2 keeps the last two
   months with rows. **Dates**, the first, ranks the dimension's own values: on
   a dimension with times of day, each timestamp, not each day.
+
+<Info>
+On a time dimension, **first** and **last** count the periods that have rows,
+future-dated rows included. When your data holds rows dated after today,
+**last** 2 by **Months** keeps the last two months with rows, which can be
+months after today. A note under the period switch says so. To keep periods up
+to today, use a [relative range](#filtering-on-a-date-range) on **between**
+instead.
+</Info>
 
 The chip reads the count and the order, such as **3 values in alphabetical
 order** or **2 months in chronological order**. **first** and **last** rank
