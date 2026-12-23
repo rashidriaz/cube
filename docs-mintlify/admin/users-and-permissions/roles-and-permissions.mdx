@@ -50,8 +50,9 @@ level][ref-sharing-comments] to the dashboard's workbook.
 
 By default, every role can download query results as CSV files from workbooks,
 Analytics Chat and published dashboards, and PNG or PDF files of dashboards,
-their charts and workbook reports. You can restrict this for everyone or for
-some users.
+their charts and workbook reports. Users who can see [AI
+requests][ref-ai-requests] in Billing can also export them as CSV. You can
+restrict downloads for everyone or for some users.
 
 **For everyone:** go to **Admin → Settings** and turn off **Allow data
 downloads**. Download controls then disappear everywhere, for admins and in
@@ -192,6 +193,7 @@ but not the custom role yet:
 These calls are admin-only and need an account-wide API key: a key scoped to
 specific deployments gets `403`.
 
+[ref-ai-requests]: /admin/account-billing/ai-tokens#tracking-usage
 [ref-manage-users]: /admin/users-and-permissions/manage-users
 [ref-groups-roles]: /admin/users-and-permissions/user-groups#assign-roles-to-a-group
 [ref-sso-roles]: /admin/sso#advanced-settings

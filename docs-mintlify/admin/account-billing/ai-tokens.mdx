@@ -162,6 +162,13 @@ is left.
 
 ## Track AI usage {#tracking-usage}
 
+<Warning>
+
+The **AI usage** and **AI requests** tabs are currently in preview. Reach out to
+the [Cube support team][ref-support] to activate them for your account.
+
+</Warning>
+
 Admins, and users with the **View billing** permission, can see what AI features
 cost on two tabs under **Billing → Cost and usage**.
 
@@ -175,14 +182,27 @@ role**. You can also search the rows and switch the chart between **Daily** and
   <img className="hidden dark:block" src="https://static.cube.dev/docs/admin/account-billing/ai-tokens/ai-usage-v2-dark.png" alt="AI usage tab with spend over time, tokens and spend by user, and the Group by, Period and Granularity controls" />
 </Frame>
 
-**AI requests** lists individual AI requests over a recent window, such as the
-last 24 hours, with the user, role, model, agent and deployment of each. Use it
-to find the requests behind a spike. It updates live and shows the 1,000 most
-recent requests, so narrow the window to see all requests in it.
+**AI requests** lists the individual AI requests in a time range, with the time,
+user, role, model, agent, deployment, tokens and spend of each. Use it to find
+the requests behind a spike. It opens on the last 24 hours and updates live. The
+table shows the 1,000 most recent requests, so narrow the range to see all of
+them.
+
+To analyze AI cost yourself, for example to charge it back to teams, click
+**Export CSV**. The file has every request in the range that matches your
+search, including those the table leaves out, with times in UTC.
+
+A range can be up to 24 hours long, within the last 30 days. To export a longer
+period, export each day before it's 30 days old. If totals by user or role are
+enough, use **AI usage**, which covers the last three months.
+
+If you don't see **Export CSV**, downloads are [turned off for the
+account][ref-data-download-controls], or your role lacks the **Download data**
+[permission][ref-deployment-permissions].
 
 <Frame>
-  <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/8a5c4683-d02c-4a89-a629-ee1914e16aa1/-/format/auto/-/quality/smart/billing-ai-requests-light.png" alt="AI requests tab with the live time range, spend over the last 24 hours, the Search requests field and a request with its user, role, model, agent and deployment" />
-  <img className="hidden dark:block" src="https://lgo0ecceic.ucarecd.net/0168084e-60dc-4d82-96e1-4310774aa8a5/-/format/auto/-/quality/smart/billing-ai-requests-dark.png" alt="AI requests tab with the live time range, spend over the last 24 hours, the Search requests field and a request with its user, role, model, agent and deployment" />
+  <img className="block dark:hidden" src="https://lgo0ecceic.ucarecd.net/a74cf2cf-bbaa-4f83-8467-63005ee1bde1/-/format/auto/-/quality/smart/billing-ai-requests-light.png" alt="AI requests tab with the live time range, spend over the last 24 hours, the Search requests field, the Export CSV button and requests with their user, role, model, agent and deployment" />
+  <img className="hidden dark:block" src="https://lgo0ecceic.ucarecd.net/4e395ef6-1d20-413b-b95f-fadb6a48ff18/-/format/auto/-/quality/smart/billing-ai-requests-dark.png" alt="AI requests tab with the live time range, spend over the last 24 hours, the Search requests field, the Export CSV button and requests with their user, role, model, agent and deployment" />
 </Frame>
 
 Both tabs include requests served by your [own model][ref-byom], recorded at
@@ -226,6 +246,8 @@ limits**.
 [ref-embedding]: /embedding
 [ref-enterprise-subscriptions]: /admin/account-billing/pricing#enterprise-subscriptions
 [ref-support]: /admin/account-billing/support
+[ref-deployment-permissions]: /admin/users-and-permissions/custom-roles#deployment-permissions
+[ref-data-download-controls]: /admin/users-and-permissions/roles-and-permissions#restricting-data-downloads
 [ref-budgets]: /admin/account-billing/budgets
 [ref-inbox]: /docs/inbox
 [ref-preferences-notifications]: /docs/preferences#notifications
