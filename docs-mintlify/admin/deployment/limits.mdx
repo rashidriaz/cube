@@ -133,11 +133,12 @@ support][ref-support].
 ### Cube Store data processing
 
 Cube Store limits how much data a deployment can process, separately for each
-kind of work: queries, pre-aggregation builds, cache, and queue. Every workload
-in the deployment shares each quota. That includes every cluster of a
-Multi-cluster deployment, even though the error suggests adding clusters. When
-a deployment uses one up, requests wait for capacity and then fail with an
-error like this:
+kind of work: queries, pre-aggregation builds, cache, and queue. The quotas for
+queries and builds apply to each Cube Store worker, and the quotas for cache and
+queue to the whole deployment. Every workload in the deployment shares them.
+That includes every cluster of a Multi-cluster deployment, even though the error
+suggests adding clusters. When a quota runs out, requests wait for capacity and
+then fail with an error like this:
 
 ```text
 This deployment has exhausted its Cube Store queue data processing quota, after
@@ -149,8 +150,10 @@ The error names the quota that ran out: `select` for queries, `job` for
 pre-aggregation builds, `cache` or `queue`. To get more headroom:
 
 - For `select` and `job`, upgrade to a larger [Cube Store Worker
-  size][ref-cube-store-worker-tiers]. A larger size doesn't raise the `cache`
-  and `queue` quotas.
+  size][ref-cube-store-worker-tiers] or add [Cube Store
+  workers][ref-scalability-cube-store]. More workers help when the data is
+  spread across them.
+  Neither change raises the `cache` and `queue` quotas.
 - For any of the four, turn on [Multi-router Cube Store][ref-multi-router]
   and give each request a router id. Each router id, up to **Number of
   clusters**, gets its own quotas. Multi-router Cube Store needs a
