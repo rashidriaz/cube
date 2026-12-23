@@ -229,9 +229,9 @@ SELECT count(*) "order_facts__count"
 FROM (
   SELECT *
   FROM orders
-  WHERE (date >= '2018-01-01T00:00:00.000Z' AND date <= '2018-12-31T23:59:59.999Z')
+  WHERE (date >= '2018-01-01T00:00:00.000Z' AND date < '2019-01-01T00:00:00.000Z')
 ) AS "order_facts"
-WHERE ("order_facts".date >= '2018-01-01T00:00:00.000Z' AND "order_facts".date <= '2018-12-31T23:59:59.999Z')
+WHERE ("order_facts".date >= '2018-01-01T00:00:00.000Z' AND "order_facts".date < '2019-01-01T00:00:00.000Z')
 ```
 
 ### Example with a function
