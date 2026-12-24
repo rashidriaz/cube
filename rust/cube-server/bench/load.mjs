@@ -3,6 +3,7 @@
 // Env: CUBE_SECRET (required), CUBE_CONTAINER, DIRECT_URL, FRONT_URL
 import { createHmac } from 'node:crypto';
 import { execFile, execFileSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
 import { promisify } from 'node:util';
 
 const run = promisify(execFile);
@@ -16,23 +17,32 @@ const unsigned = `${b64({ alg: 'HS256', typ: 'JWT' })}.${b64({ exp: Math.floor(D
 const token = `${unsigned}.${createHmac('sha256', process.env.CUBE_SECRET).update(unsigned).digest('base64url')}`;
 
 // "unique" gives every worker its own query, so nothing can be coalesced.
+// "cold" also changes the offset on every request, so Cube's result cache misses.
+let sequence = 0;
 const body = (worker) => JSON.stringify({
   query: {
     measures: ['sales.count', 'sales.total_amount'],
     dimensions: ['sales.category'],
     order: { 'sales.category': 'asc' },
-    limit: 2000 + (scenario === 'unique' ? worker : 0),
+    limit: 2000 + (scenario === 'identical' ? 0 : worker),
+    offset: scenario === 'cold' ? (sequence++ % 3000) : 0,
   },
 });
 
 async function load(worker) {
-  const res = await fetch(`${base}/cubejs-api/v1/load`, {
-    method: 'POST',
-    headers: { authorization: token, 'content-type': 'application/json' },
-    body: body(worker),
-  });
-  const text = await res.text();
-  const ok = res.status === 200 && !text.startsWith('{"error"');
+  const request = body(worker);
+  let res;
+  let text;
+  // Cube answers "Continue wait" for slow queries; clients repeat the same request.
+  do {
+    res = await fetch(`${base}/cubejs-api/v1/load`, {
+      method: 'POST',
+      headers: { authorization: token, 'content-type': 'application/json' },
+      body: request,
+    });
+    text = await res.text();
+  } while (text.includes('"Continue wait"'));
+  const ok =res.status === 200 && !text.startsWith('{"error"');
   return { ok, bytes: text.length, error: ok ? null : `${res.status} ${text.slice(0, 200)}` };
 }
 
@@ -58,8 +68,7 @@ await ready();
 
 // Warm Cube's result cache for every query used, one at a time.
 for (let w = 0; w < (scenario === 'unique' ? Number(concurrency) : 1); w++) {
-  let first = await load(w);
-  while (!first.ok && first.error.includes('Continue wait')) first = await load(w);
+  const first = await load(w);
   if (!first.ok) throw new Error(first.error);
 }
 
@@ -69,6 +78,36 @@ let done = false;
 const sampler = (async () => {
   while (!done) peak = Math.max(peak, await memoryMiB());
 })();
+
+// PROFILE=<path prefix> records Node CPU and allocation profiles during the load.
+// Cube must run with NODE_OPTIONS=--inspect=0.0.0.0:9229, published on localhost.
+const profiler = process.env.PROFILE ? await inspect() : null;
+if (profiler) {
+  await profiler.send('Profiler.enable');
+  await profiler.send('Profiler.start');
+  await profiler.send('HeapProfiler.startSampling', {
+    samplingInterval: 65536,
+    includeObjectsCollectedByMajorGC: true,
+    includeObjectsCollectedByMinorGC: true,
+  });
+}
+
+async function inspect() {
+  const [{ webSocketDebuggerUrl }] = await (await fetch('http://127.0.0.1:9229/json')).json();
+  const socket = new WebSocket(webSocketDebuggerUrl);
+  await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
+  const pending = new Map();
+  let id = 0;
+  socket.onmessage = ({ data }) => {
+    const message = JSON.parse(data);
+    pending.get(message.id)?.(message);
+  };
+  const send = (method, params) => new Promise((resolve, reject) => {
+    pending.set(++id, ({ result, error }) => (error ? reject(new Error(error.message)) : resolve(result)));
+    socket.send(JSON.stringify({ id, method, params }));
+  });
+  return { send, close: () => socket.close() };
+}
 
 const latencies = [];
 let errors = 0;
@@ -92,6 +131,19 @@ await Promise.all(Array.from({ length: Number(concurrency) }, async (_, worker) 
 const elapsed = (performance.now() - started) / 1000;
 done = true;
 await sampler;
+
+if (profiler) {
+  const { profile } = await profiler.send('Profiler.stop');
+  const { profile: heap } = await profiler.send('HeapProfiler.stopSampling');
+  const { result } = await profiler.send('Runtime.evaluate', {
+    expression: 'JSON.stringify(process.memoryUsage())',
+    returnByValue: true,
+  });
+  writeFileSync(`${process.env.PROFILE}.cpuprofile`, JSON.stringify(profile));
+  writeFileSync(`${process.env.PROFILE}.heapprofile`, JSON.stringify(heap));
+  console.log('memoryUsage', result.value);
+  profiler.close();
+}
 
 latencies.sort((a, b) => a - b);
 const pct = (p) => Math.round(latencies[Math.floor((latencies.length - 1) * p)] ?? 0);
