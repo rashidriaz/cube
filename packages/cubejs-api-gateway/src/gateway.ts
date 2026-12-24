@@ -299,6 +299,36 @@ function hasDevTokenScope(securityContext: unknown): boolean {
   return Array.isArray(scope) && scope.includes(DEV_TOKEN_SCOPE);
 }
 
+const verificationKeys = new Map<string, crypto.KeyObject>();
+
+/**
+ * Given a string, jsonwebtoken builds a key on every `verify`, and for an HMAC
+ * secret first fails to read it as a public key. Build it once per secret, with
+ * the same public-key-then-secret order.
+ */
+function toVerificationKey(secret: any): any {
+  if (typeof secret !== 'string' || !secret) {
+    return secret;
+  }
+
+  let key = verificationKeys.get(secret);
+  if (!key) {
+    try {
+      key = crypto.createPublicKey(secret);
+    } catch (e) {
+      key = crypto.createSecretKey(Buffer.from(secret));
+    }
+
+    // Rotating keys must not grow the map forever
+    if (verificationKeys.size >= 100) {
+      verificationKeys.clear();
+    }
+    verificationKeys.set(secret, key);
+  }
+
+  return key;
+}
+
 // Prepared CheckAuthFn, default or from config: always async
 type PreparedCheckAuthFn = (ctx: any, authorization?: string) => Promise<{
   securityContext: any;
@@ -3354,7 +3384,7 @@ class ApiGateway {
   protected createDefaultCheckAuth(options?: JWTOptions, internalOptions?: CheckAuthInternalOptions): PreparedCheckAuthFn {
     type VerifyTokenFn = (auth: string) => Promise<object | string> | object | string;
 
-    const verifyToken = (auth, secret) => jwt.verify(auth, secret, {
+    const verifyToken = (auth, secret) => jwt.verify(auth, toVerificationKey(secret), {
       algorithms: <JWTAlgorithm[] | undefined>options?.algorithms,
       issuer: options?.issuer,
       audience: options?.audience,

@@ -106,6 +106,26 @@ describe('getEnv', () => {
     );
   });
 
+  test('cached getters follow changes to their variable', () => {
+    delete process.env.CUBEJS_DB_QUERY_LIMIT;
+    expect(getEnv('dbQueryLimit')).toBe(50000);
+
+    process.env.CUBEJS_DB_QUERY_LIMIT = '7';
+    expect(getEnv('dbQueryLimit')).toBe(7);
+
+    process.env.CUBEJS_DB_QUERY_LIMIT = 'many';
+    expect(() => getEnv('dbQueryLimit')).toThrow();
+    expect(() => getEnv('dbQueryLimit')).toThrow();
+
+    delete process.env.CUBEJS_DB_QUERY_LIMIT;
+    expect(getEnv('dbQueryLimit')).toBe(50000);
+
+    process.env.CUBEJS_DEFAULT_API_SCOPES = 'meta,data';
+    getEnv('defaultApiScope')!.push('mutated');
+    expect(getEnv('defaultApiScope')).toEqual(['meta', 'data']);
+    delete process.env.CUBEJS_DEFAULT_API_SCOPES;
+  });
+
   test('dbPollTimeout', () => {
     process.env.CUBEJS_DB_POLL_TIMEOUT = '1m';
     expect(

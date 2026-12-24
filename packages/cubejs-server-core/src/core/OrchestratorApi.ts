@@ -28,6 +28,26 @@ export interface OrchestratorApiOptions extends QueryOrchestratorOptions {
  */
 const MIN_TEST_CONNECTION_TIMEOUT = 45000;
 
+/**
+ * `pt.timeout` creates its TimeoutError, stack trace included, on every call.
+ * This one creates it only when the timeout fires.
+ */
+function withTimeout<T>(promise: Promise<T>, ms: number): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const timer = setTimeout(() => reject(new pt.TimeoutError()), ms);
+    promise.then(
+      (value) => {
+        clearTimeout(timer);
+        resolve(value);
+      },
+      (error) => {
+        clearTimeout(timer);
+        reject(error);
+      }
+    );
+  });
+}
+
 export class OrchestratorApi {
   private seenDataSources: Record<string, boolean> = {};
 
@@ -118,7 +138,7 @@ export class OrchestratorApi {
         return job;
       }
 
-      fetchQueryPromise = pt.timeout(fetchQueryPromise, this.continueWaitTimeout * 1000);
+      fetchQueryPromise = withTimeout(fetchQueryPromise, this.continueWaitTimeout * 1000);
 
       const data = await fetchQueryPromise;
 

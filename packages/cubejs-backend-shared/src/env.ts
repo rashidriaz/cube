@@ -10,6 +10,53 @@ export class InvalidConfiguration extends Error {
   }
 }
 
+/**
+ * For getters read on every API request: env-var builds its whole accessor set
+ * on each `get()`, so parse again only when the variable's raw value changes.
+ */
+function cachedByEnv<T>(envName: string, read: () => T): () => T {
+  // null never equals a process.env value, so the first call always reads
+  let raw: string | undefined | null = null;
+  let value: T;
+
+  return () => {
+    const current = process.env[envName];
+    if (current !== raw) {
+      value = read();
+      raw = current;
+    }
+
+    return value;
+  };
+}
+
+const readDefaultTimezone = cachedByEnv('CUBEJS_DEFAULT_TIMEZONE', () => {
+  const value = (get('CUBEJS_DEFAULT_TIMEZONE').asString() || '').trim() || 'UTC';
+
+  const timezone = canonicalTimezone(value);
+  if (!timezone) {
+    throw new InvalidConfiguration(
+      'CUBEJS_DEFAULT_TIMEZONE',
+      value,
+      'Must be a valid IANA time zone name, e.g. UTC or America/Los_Angeles.'
+    );
+  }
+
+  return timezone;
+});
+
+const readDbQueryLimit = cachedByEnv('CUBEJS_DB_QUERY_LIMIT', () => get('CUBEJS_DB_QUERY_LIMIT')
+  .default(50000)
+  .asInt());
+
+const readDbQueryDefaultLimit = cachedByEnv(
+  'CUBEJS_DB_QUERY_DEFAULT_LIMIT',
+  () => get('CUBEJS_DB_QUERY_DEFAULT_LIMIT').default(10000).asInt()
+);
+
+const readDefaultApiScope = cachedByEnv('CUBEJS_DEFAULT_API_SCOPES', () => get('CUBEJS_DEFAULT_API_SCOPES')
+  .asArray(','));
+
 export function convertTimeStrToSeconds(
   input: string,
   envName: string,
@@ -610,20 +657,7 @@ const variables: Record<string, (...args: any) => any> = {
   nestedFoldersDelimiter: () => get('CUBEJS_NESTED_FOLDERS_DELIMITER')
     .default('')
     .asString(),
-  defaultTimezone: () => {
-    const value = (get('CUBEJS_DEFAULT_TIMEZONE').asString() || '').trim() || 'UTC';
-
-    const timezone = canonicalTimezone(value);
-    if (!timezone) {
-      throw new InvalidConfiguration(
-        'CUBEJS_DEFAULT_TIMEZONE',
-        value,
-        'Must be a valid IANA time zone name, e.g. UTC or America/Los_Angeles.'
-      );
-    }
-
-    return timezone;
-  },
+  defaultTimezone: readDefaultTimezone,
   preciseDecimalInCubestore: () => get('CUBEJS_DB_PRECISE_DECIMAL_IN_CUBESTORE')
     .default('false')
     .asBoolStrict(),
@@ -983,17 +1017,13 @@ const variables: Record<string, (...args: any) => any> = {
   /**
    * Max limit which can be specified in the incoming query.
    */
-  dbQueryLimit: (): number => get('CUBEJS_DB_QUERY_LIMIT')
-    .default(50000)
-    .asInt(),
+  dbQueryLimit: readDbQueryLimit,
 
   /**
    * Query limit wich will be used in the query to the data source if
    * limit property was not specified in the query.
    */
-  dbQueryDefaultLimit: (): number => get('CUBEJS_DB_QUERY_DEFAULT_LIMIT')
-    .default(10000)
-    .asInt(),
+  dbQueryDefaultLimit: readDbQueryDefaultLimit,
 
   /**
    * Whether queries are executed automatically without requiring an
@@ -2259,8 +2289,7 @@ const variables: Record<string, (...args: any) => any> = {
     .asString(),
   cacheAndQueueDriver: () => get('CUBEJS_CACHE_AND_QUEUE_DRIVER')
     .asString(),
-  defaultApiScope: () => get('CUBEJS_DEFAULT_API_SCOPES')
-    .asArray(','),
+  defaultApiScope: () => readDefaultApiScope()?.slice(),
   jwkUrl: () => get('CUBEJS_JWK_URL')
     .asString(),
   jwtKey: () => get('CUBEJS_JWT_KEY')
